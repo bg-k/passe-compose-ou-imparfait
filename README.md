@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Passé Composé ou Imparfait ?
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A French grammar quiz app to practice the distinction between passé composé and imparfait — one of the trickiest aspects of French for learners.
 
-Currently, two official plugins are available:
+## What It Does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **25 curated questions** at CEFR B1–B2 level covering natural, adult-level French
+- **9 grammar rule categories**: completed actions, habitual actions, interrupted actions, descriptions, emotions/mental states, duration with endpoint, simultaneous actions, sequences of events, and time markers
+- **Dual explanations on wrong answers**: tells you both *why the correct tense applies* and *why the tense you picked doesn't work here*
+- **English translations** and explanations so learners can understand the reasoning
+- **Results breakdown** by grammar rule so you can identify your weak areas
+- Questions are **shuffled each round** and answer choices are randomly ordered
 
-## React Compiler
+## Quiz Flow
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. **Start** — Welcome screen with a "Commencer" button
+2. **Quiz** — Progress bar, score tracker, French sentence with a blank, two choices (one passé composé, one imparfait)
+3. **Feedback** — Correct answers get a green confirmation; wrong answers show the correct form, English translation, and both explanations
+4. **Results** — Final score with percentage, performance message, and error breakdown grouped by grammar rule
+5. **Restart** — Reshuffles all questions for a fresh round
 
-## Expanding the ESLint configuration
+## Vocabulary
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Questions draw from commonly used French verbs including those that **change meaning between tenses** (savoir, connaître, pouvoir, vouloir, devoir, s'apercevoir), with subordinate clauses, compound sentences, and nuanced contexts.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Tech Stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Vite** + **React** + **TypeScript**
+- **Tailwind CSS v4** for styling
+- No backend — all quiz data is hardcoded
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Getting Started
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173 in your browser.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start development server |
+| `npm run build` | Type-check and build for production |
+| `npm run preview` | Preview the production build |
+
+## Project Structure
+
+```
+src/
+├── main.tsx                  # Entry point
+├── App.tsx                   # Routes between Start/Quiz/Results
+├── index.css                 # Tailwind config + theme tokens
+├── types/quiz.ts             # TypeScript types
+├── data/questions.ts         # 25 quiz questions
+├── hooks/useQuiz.ts          # Quiz state management
+└── components/
+    ├── StartScreen.tsx        # Welcome screen
+    ├── QuizCard.tsx           # Sentence + answer buttons
+    ├── Feedback.tsx           # Correct/wrong feedback + explanations
+    ├── ProgressBar.tsx        # Progress indicator
+    ├── ScoreDisplay.tsx       # Score counter
+    └── ResultScreen.tsx       # Final results + rule breakdown
 ```
